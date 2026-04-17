@@ -1,0 +1,7 @@
+--- Checks for leakages ---
+Column (feature) removed: dt_sim
+
+    Why: This value was originally thought to reflect the change of time since the start of the simulation, showing
+    overall build-up of all latencies. This was not true however and the column only contained the value for the discrete
+    time step across the simulation. Since this value was 20ms across all columns, it would have no use or effect in
+    helping the model identify deadline latenesses. Therefore, it was removed.

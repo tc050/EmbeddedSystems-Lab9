@@ -1,0 +1,6 @@
+{
+    "deadline_ms": 10,
+    "dt_ms": 20,
+    "scheduler_policy": "baseline",
+    "stress": 12
+}

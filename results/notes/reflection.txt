@@ -1,0 +1,14 @@
+Improvements before Week 10:
+
+
+    - Could possibly include another feature if any is identified or could be abstracted and usefulto the model.
+
+    - The oniginal deadline was 20ms and has been changed to 10ms. This is because no latencies were found over
+        20ms, meaning there was only one category in the label column (0.0). To fix this, maybe another experiment
+        of the simulation where the CPU fails more, increased load, or a shortenned deadline (as already) could 
+        be useful.
+
+    - The raw data used was from a plant controller without any schedulers implemented. To vary the data and prepare
+        the model to categorize between the selection of schedulers, the raw data could be changed to reflect the effects
+        of all schedulers on the features. Possibly, 3 separate simulations compiled together with a column detailing
+        which scheduler each sequence belongs to could be made for the raw data csv.

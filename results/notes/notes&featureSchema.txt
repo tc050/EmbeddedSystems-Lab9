@@ -1,0 +1,33 @@
+Predictions must be made at the start of each new cycle [k]
+using the data that has been collected and is known from each previous cycle [k-1].
+
+So:
+
+    Cycle k-1 starts
+        > Feature data is collected
+        > Feature data is logged
+    Cycle k-1 ends
+    Cycle k starts
+        > Model looks at data collected
+        + Model makes a prediction
+        > Feature data is collected
+        > Feature data is logged
+    Cycle k ends
+    Cycle k+1 starts
+        > Model looks at data collected from cycle k
+        + Model makes a prediction for k+1
+        > Feature data is collected
+        > Feature data is logged
+    Cycle k+1 ends
+
+-----------------------------------------------------------
+
+Feature Schema:
+
+Selected Features:
+    - err (current)             |   Reflects the plant state (temperature) relative to the setpoint value. Drops as deadlines are missed.
+    - compute_ms (last)         |   Reflects the ms it takes to compute the control response. Longer compute times may reflect in latency.
+    - loop_latency_ms (last)    |   Reflects the latency between receiving data and sending control response. Long latencies miss deadlines.
+    - injected_load_ms (last)   |   Reflects the additional CPU disturbance noise. Longer noise adds to the computational time.
+    - dt_wall (last)            |   Reflects the real-time change between receiving and sending data. Similar to latency, but uses an internal CPU clock to calculate.
+ 
